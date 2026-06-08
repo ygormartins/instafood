@@ -1,0 +1,370 @@
+[
+  {
+    "id": "591ec41d-5461-40f6-83e0-4b116da46a94",
+    "store_id": "0ee7f5d6-8d78-438b-b8d3-52ab171d2af7",
+    "name": "Bebidas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "af953dc6-38d0-414d-b045-611e165efcd6",
+    "store_id": "0ee7f5d6-8d78-438b-b8d3-52ab171d2af7",
+    "name": "Combinados",
+    "description": "Montados na hora.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "6a508dfc-78a7-4c66-8b1b-701f1f084c6b",
+    "store_id": "0ee7f5d6-8d78-438b-b8d3-52ab171d2af7",
+    "name": "Niguiris",
+    "description": "Par de peças sobre arroz temperado.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "4dd9b931-e6fa-48e0-bd8b-510fd9ebe8ae",
+    "store_id": "0ee7f5d6-8d78-438b-b8d3-52ab171d2af7",
+    "name": "Pratos Quentes",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "1e25d4d2-5412-4303-a100-79c0aedae5ae",
+    "store_id": "0ee7f5d6-8d78-438b-b8d3-52ab171d2af7",
+    "name": "Temakis",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "1ee41990-3dc2-42a3-8785-5c3aa0237a8d",
+    "store_id": "0ee7f5d6-8d78-438b-b8d3-52ab171d2af7",
+    "name": "Uramakis & Rolls",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "b0aedd68-9413-40bf-9f64-f24b58dedd62",
+    "store_id": "175279e8-76a6-440f-a91d-cfb4d7e887e4",
+    "name": "Acompanhamentos",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "ed44fb53-8667-4f97-b71a-680175fbfe87",
+    "store_id": "175279e8-76a6-440f-a91d-cfb4d7e887e4",
+    "name": "Burgers",
+    "description": "Blend 180g, pão brioche tostado na manteiga.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "e31d32f7-7dd7-4519-96dd-eee40fe2edc2",
+    "store_id": "175279e8-76a6-440f-a91d-cfb4d7e887e4",
+    "name": "Shakes & Bebidas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "9c3bbd08-2ba5-4999-b5fa-0469c14e727f",
+    "store_id": "1ffe98a3-f7c3-4ad6-8e84-03083840719c",
+    "name": "Acompanhamentos",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "db97ddf5-c7ae-4183-8ff1-c2a014e5095e",
+    "store_id": "1ffe98a3-f7c3-4ad6-8e84-03083840719c",
+    "name": "Bebidas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "6c6afd21-771e-4df1-a114-11e0feba9f1b",
+    "store_id": "1ffe98a3-f7c3-4ad6-8e84-03083840719c",
+    "name": "Burritos",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "daecc6ff-9519-4318-9aed-da35eada9fb5",
+    "store_id": "1ffe98a3-f7c3-4ad6-8e84-03083840719c",
+    "name": "Especialidades",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "8cb47b43-bce9-422f-a1c5-241b1bb36e0c",
+    "store_id": "1ffe98a3-f7c3-4ad6-8e84-03083840719c",
+    "name": "Tacos",
+    "description": "Servidos em tortilla de milho (2 un).",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "b3737ffd-c2a9-486b-871e-a5f9b4472b35",
+    "store_id": "2b8a7f98-440b-4fee-9430-671811b4476c",
+    "name": "Antipasti",
+    "description": "Para começar bem.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "944cc939-98ea-497c-885e-0427b0f5cea8",
+    "store_id": "2b8a7f98-440b-4fee-9430-671811b4476c",
+    "name": "Bebidas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "3a6f2d33-055f-4dc7-9341-a039c9122965",
+    "store_id": "2b8a7f98-440b-4fee-9430-671811b4476c",
+    "name": "Massas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "be505ac5-a16a-4e77-b60e-20fb59600ef7",
+    "store_id": "2b8a7f98-440b-4fee-9430-671811b4476c",
+    "name": "Pizzas",
+    "description": "Massa de fermentação natural, assada a 450°C.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "c274d0b9-5cfd-4779-9bd9-d29abd2d5ebf",
+    "store_id": "2b8a7f98-440b-4fee-9430-671811b4476c",
+    "name": "Sobremesas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "36a00742-07dd-41a5-b853-9a89c839bdb8",
+    "store_id": "a493af71-47c7-4687-af28-a269c5fded1a",
+    "name": "Bebidas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "e49775cf-b1ab-4708-ba97-a4b16c4d921a",
+    "store_id": "a493af71-47c7-4687-af28-a269c5fded1a",
+    "name": "Dim Sum",
+    "description": "No vapor, porções de 4 unidades.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "486eba94-5679-492a-b3de-5f9697fd8b9d",
+    "store_id": "a493af71-47c7-4687-af28-a269c5fded1a",
+    "name": "Noodles & Arroz",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "d903beb8-b65f-4909-a4f4-4b6c6f104892",
+    "store_id": "a493af71-47c7-4687-af28-a269c5fded1a",
+    "name": "Pratos Principais",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "40e9b581-dae8-49b2-825f-422d3cc00116",
+    "store_id": "a493af71-47c7-4687-af28-a269c5fded1a",
+    "name": "Sopas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "d9822f74-e9c9-4d0a-bc2f-0daddea7abc3",
+    "store_id": "bd09efc6-ff43-424b-b6b5-6c2b77200690",
+    "name": "Arroz",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "1e31438e-12cc-416f-a93e-e2b573bdc0f1",
+    "store_id": "bd09efc6-ff43-424b-b6b5-6c2b77200690",
+    "name": "Bebidas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "a1774e8e-329d-45b9-8b63-32e609ff0571",
+    "store_id": "bd09efc6-ff43-424b-b6b5-6c2b77200690",
+    "name": "Curries",
+    "description": "Acompanha arroz basmati.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "00870511-c1e6-4a0f-9599-48e90d8625f2",
+    "store_id": "bd09efc6-ff43-424b-b6b5-6c2b77200690",
+    "name": "Entradas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "af1bba1a-2484-49ed-a362-4d6f68ac1084",
+    "store_id": "bd09efc6-ff43-424b-b6b5-6c2b77200690",
+    "name": "Pães",
+    "description": "Assados no tandoor.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "1999ab7d-0c56-4cdf-829f-ef7304079626",
+    "store_id": "c94630d7-b660-4106-ac0e-d0979e1ea194",
+    "name": "Bebidas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "32ad7034-518f-42f1-9c80-3d4f6a4337d6",
+    "store_id": "c94630d7-b660-4106-ac0e-d0979e1ea194",
+    "name": "Grelhados",
+    "description": "Acompanha arroz e salada.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "f9d1cc47-1f2e-42b0-8c04-f84a2dcae2f4",
+    "store_id": "c94630d7-b660-4106-ac0e-d0979e1ea194",
+    "name": "Mezze",
+    "description": "Pequenos pratos para compartilhar.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "3204940e-41ec-4c97-afe0-b53fecd4ea40",
+    "store_id": "c94630d7-b660-4106-ac0e-d0979e1ea194",
+    "name": "Sobremesas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "5b024740-17b4-4b0f-8f2f-078bc9185efd",
+    "store_id": "c94630d7-b660-4106-ac0e-d0979e1ea194",
+    "name": "Wraps & Pitas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "27311d40-5d33-4608-adbb-2c1eadbce536",
+    "store_id": "dc910003-77e3-4a50-92b4-04daac80c55a",
+    "name": "Desserts",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "a1a05445-b058-4ddd-a69d-8a7d6bc61666",
+    "store_id": "dc910003-77e3-4a50-92b4-04daac80c55a",
+    "name": "Entrées",
+    "description": "Para abrir o apetite.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "56b016cf-9c1d-48b0-8bab-cdec46998b1a",
+    "store_id": "dc910003-77e3-4a50-92b4-04daac80c55a",
+    "name": "Plats Principaux",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "a6cb8999-b3a0-4472-8672-95a1504b211f",
+    "store_id": "dc910003-77e3-4a50-92b4-04daac80c55a",
+    "name": "Vins",
+    "description": "Por taça.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "0fcfbf36-6d72-499f-99c9-1d72b1228c47",
+    "store_id": "e1738af0-73aa-4282-b13c-00a9531c1d03",
+    "name": "Bowls",
+    "description": "Montados com base, proteína e finalização.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "a3f728b1-b51a-4bc0-9aa7-adae58d96cfd",
+    "store_id": "e1738af0-73aa-4282-b13c-00a9531c1d03",
+    "name": "Saladas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "c24f8b7b-0f90-4abe-9e3a-613524712a37",
+    "store_id": "e1738af0-73aa-4282-b13c-00a9531c1d03",
+    "name": "Smoothies",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "08cf5731-f46c-482f-81e3-ea03c239b3d3",
+    "store_id": "e1738af0-73aa-4282-b13c-00a9531c1d03",
+    "name": "Snacks",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "a97218e3-ea90-415b-959e-9d634b25830f",
+    "store_id": "f984cfe0-6f14-41ee-b7f2-ffcc9eff1036",
+    "name": "Bebidas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "01928a33-f302-4b6b-89e4-7af5250768da",
+    "store_id": "f984cfe0-6f14-41ee-b7f2-ffcc9eff1036",
+    "name": "Curries",
+    "description": "Acompanha arroz jasmim.",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "5625f53f-8488-4f8a-bc79-b27075e4209e",
+    "store_id": "f984cfe0-6f14-41ee-b7f2-ffcc9eff1036",
+    "name": "Entradas",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "b62953eb-f0d3-42f4-b30f-442c8e5c9c76",
+    "store_id": "f984cfe0-6f14-41ee-b7f2-ffcc9eff1036",
+    "name": "Stir-Fry & Noodles",
+    "description": null,
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  }
+]

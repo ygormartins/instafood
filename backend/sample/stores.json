@@ -1,0 +1,82 @@
+[
+  {
+    "id": "f984cfe0-6f14-41ee-b7f2-ffcc9eff1036",
+    "name": "Bangkok Street",
+    "description": "Comida de rua tailandesa equilibrando doce, picante, azedo e salgado.",
+    "address": "Rua Aspicuelta, 210 — Vila Madalena, São Paulo",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "2b8a7f98-440b-4fee-9430-671811b4476c",
+    "name": "Bella Napoli",
+    "description": "Pizzaria napolitana com forno a lenha e massas frescas feitas à mão.",
+    "address": "Rua Augusta, 1024 — Consolação, São Paulo",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "1ffe98a3-f7c3-4ad6-8e84-03083840719c",
+    "name": "El Mariachi",
+    "description": "Comida mexicana de rua autêntica, tortillas feitas na casa.",
+    "address": "Rua das Palmeiras, 47 — Pinheiros, São Paulo",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "a493af71-47c7-4687-af28-a269c5fded1a",
+    "name": "Golden Dragon",
+    "description": "Cozinha chinesa cantonesa com dim sum e pratos para compartilhar.",
+    "address": "Rua dos Estudantes, 130 — Liberdade, São Paulo",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "e1738af0-73aa-4282-b13c-00a9531c1d03",
+    "name": "Green Bowl",
+    "description": "Comida saudável, vegana e plant-based com ingredientes orgânicos.",
+    "address": "Rua dos Pinheiros, 1380 — Pinheiros, São Paulo",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "dc910003-77e3-4a50-92b4-04daac80c55a",
+    "name": "Le Petit Bistro",
+    "description": "Bistrô francês aconchegante com clássicos da cozinha parisiense.",
+    "address": "Rua Oscar Freire, 311 — Jardins, São Paulo",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "bd09efc6-ff43-424b-b6b5-6c2b77200690",
+    "name": "Maharaja",
+    "description": "Sabores autênticos da Índia, especiarias moídas na casa.",
+    "address": "Rua da Glória, 720 — Liberdade, São Paulo",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "c94630d7-b660-4106-ac0e-d0979e1ea194",
+    "name": "Olive & Thyme",
+    "description": "Cozinha mediterrânea e grega com mezze, grelhados e azeites premium.",
+    "address": "Rua Fradique Coutinho, 902 — Pinheiros, São Paulo",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "0ee7f5d6-8d78-438b-b8d3-52ab171d2af7",
+    "name": "Sakura House",
+    "description": "Culinária japonesa tradicional e contemporânea, sushiman premiado.",
+    "address": "Alameda dos Anjos, 88 — Liberdade, São Paulo",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  },
+  {
+    "id": "175279e8-76a6-440f-a91d-cfb4d7e887e4",
+    "name": "The Burger Joint",
+    "description": "Hambúrgueres artesanais com blend bovino selecionado e pão brioche.",
+    "address": "Rua Harmonia, 555 — Vila Madalena, São Paulo",
+    "created_at": "2026-06-08T19:50:21.682Z",
+    "updated_at": "2026-06-08T19:50:21.682Z"
+  }
+]
