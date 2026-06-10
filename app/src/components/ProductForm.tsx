@@ -32,8 +32,8 @@ export default function ProductForm({ storeId, groupId, product, onClose }: Prop
   const saveMutation = useMutation({
     mutationFn: () =>
       isEditing
-        ? updateProduct(storeId, product!.id, { ...form, price: Number(form.price) })
-        : createProduct(storeId, { groupId: resolvedGroupId, ...form, price: Number(form.price) }),
+        ? updateProduct(storeId, resolvedGroupId, product!.id, { ...form, price: Number(form.price) })
+        : createProduct(storeId, resolvedGroupId, { ...form, price: Number(form.price) }),
     onSuccess: () => {
       if (isEditing) {
         // Same row and position — just refresh content across loaded pages.
@@ -49,7 +49,7 @@ export default function ProductForm({ storeId, groupId, product, onClose }: Prop
   });
 
   const deleteMutation = useMutation({
-    mutationFn: () => deleteProduct(storeId, product!.id),
+    mutationFn: () => deleteProduct(storeId, resolvedGroupId, product!.id),
     onSuccess: () => {
       // Removing an item shifts the page boundaries below it; reset the cursor
       // list to page 1 to avoid leaving a gap.

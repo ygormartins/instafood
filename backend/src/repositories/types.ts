@@ -17,7 +17,7 @@ import type {
   UpdateGroupInput,
   CreateProductInput,
   UpdateProductInput,
-} from '../types.js';
+} from "../types.js";
 
 export interface StoreRepository {
   findAll(): Promise<Store[]>;
@@ -31,24 +31,36 @@ export interface GroupRepository {
   findAllByStore(storeId: string): Promise<Group[]>;
   findById(id: string, storeId: string): Promise<Group | null>;
   create(storeId: string, fields: CreateGroupInput): Promise<Group>;
-  update(id: string, storeId: string, fields: UpdateGroupInput): Promise<Group | null>;
+  update(
+    id: string,
+    storeId: string,
+    fields: UpdateGroupInput
+  ): Promise<Group | null>;
   remove(id: string, storeId: string): Promise<boolean>;
 }
 
 export interface ProductRepository {
-  findAllByStore(storeId: string, limit: number, cursor: ProductCursor | null): Promise<Product[]>;
   findAllByGroup(
     storeId: string,
     groupId: string,
     limit: number,
-    cursor: ProductCursor | null,
+    cursor: ProductCursor | null
   ): Promise<Product[]>;
-  findById(id: string, storeId: string): Promise<Product | null>;
+  findById(
+    id: string,
+    groupId: string,
+    storeId: string
+  ): Promise<Product | null>;
   create(
     storeId: string,
     groupId: string,
-    fields: Omit<CreateProductInput, 'groupId'>,
+    fields: CreateProductInput
   ): Promise<Product>;
-  update(id: string, storeId: string, fields: UpdateProductInput): Promise<Product | null>;
-  remove(id: string, storeId: string): Promise<boolean>;
+  update(
+    id: string,
+    groupId: string,
+    storeId: string,
+    fields: UpdateProductInput
+  ): Promise<Product | null>;
+  remove(id: string, groupId: string, storeId: string): Promise<boolean>;
 }

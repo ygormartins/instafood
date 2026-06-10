@@ -10,7 +10,7 @@ app.use(express.json());
 
 app.use('/stores', storeRoutes);
 app.use('/stores/:storeId/groups', groupRoutes);
-app.use('/stores/:storeId/products', productRoutes);
+app.use('/stores/:storeId/groups/:groupId/products', productRoutes);
 
 app.use(errorHandler);
 

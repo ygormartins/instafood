@@ -1,4 +1,4 @@
-import pool from "../db/pool.js";
+import { dynamoDb } from "../db/client.js";
 import type { Store, CreateStoreInput, UpdateStoreInput } from "../types.js";
 import type { StoreRepository } from "./types.js";
 

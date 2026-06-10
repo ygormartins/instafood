@@ -61,21 +61,6 @@ function buildPage(rows: Product[], limit: number): Page<Product> {
   };
 }
 
-export async function listProductsByStore(
-  storeId: string,
-  limit = DEFAULT_PAGE_SIZE,
-  cursor?: string
-): Promise<Page<Product>> {
-  await assertStoreExists(storeId);
-  const safeLimit = clampLimit(limit);
-  const rows = await productRepo.findAllByStore(
-    storeId,
-    safeLimit + 1,
-    decodeCursor(cursor)
-  );
-  return buildPage(rows, safeLimit);
-}
-
 export async function listProductsByGroup(
   storeId: string,
   groupId: string,
@@ -96,46 +81,49 @@ export async function listProductsByGroup(
 
 export async function getProduct(
   storeId: string,
+  groupId: string,
   productId: string
 ): Promise<Product> {
   await assertStoreExists(storeId);
-  const product = await productRepo.findById(productId, storeId);
+  const product = await productRepo.findById(productId, groupId, storeId);
   if (!product) throw new NotFoundError(`Product ${productId} not found`);
   return product;
 }
 
 export async function createProduct(
   storeId: string,
+  groupId: string,
   data: CreateProductInput
 ): Promise<Product> {
   await assertStoreExists(storeId);
-  await assertGroupExists(storeId, data.groupId);
+  await assertGroupExists(storeId, groupId);
 
   if (!data.title?.trim()) throw new ValidationError("title is required");
   if (data.price == null || isNaN(Number(data.price))) {
     throw new ValidationError("price is required and must be a number");
   }
 
-  const { groupId, ...fields } = data;
-  return productRepo.create(storeId, groupId, fields);
+  return productRepo.create(storeId, groupId, data);
 }
 
 export async function updateProduct(
   storeId: string,
+  groupId: string,
   productId: string,
   data: UpdateProductInput
 ): Promise<Product> {
   await assertStoreExists(storeId);
-  const product = await productRepo.update(productId, storeId, data);
+  const product = await productRepo.update(productId, groupId, storeId, data);
   if (!product) throw new NotFoundError(`Product ${productId} not found`);
   return product;
 }
 
 export async function deleteProduct(
   storeId: string,
+  groupId: string,
   productId: string
 ): Promise<void> {
   await assertStoreExists(storeId);
-  const deleted = await productRepo.remove(productId, storeId);
+  const deleted = await productRepo.remove(productId, groupId, storeId);
   if (!deleted) throw new NotFoundError(`Product ${productId} not found`);
 }

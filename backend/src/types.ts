@@ -1,17 +1,27 @@
 // ---------------------------------------------------------------------------
+// DynamoDB structure models
+// ---------------------------------------------------------------------------
+export interface BaseDynamoDBRow {
+  PK: string;
+  SK: string;
+  entity: string;
+}
+
+// ---------------------------------------------------------------------------
 // Domain models — shape of rows returned from the database.
 // ---------------------------------------------------------------------------
 
-export interface Store {
+export interface Store extends BaseDynamoDBRow {
   id: string;
   name: string;
   description: string | null;
   address: string | null;
   created_at: Date;
   updated_at: Date;
+  entity: "store";
 }
 
-export interface Group {
+export interface Group extends BaseDynamoDBRow {
   id: string;
   store_id: string;
   name: string;
@@ -19,34 +29,28 @@ export interface Group {
   product_count: number;
   created_at: Date;
   updated_at: Date;
+  entity: "group";
 }
 
-export interface Product {
+export interface Product extends BaseDynamoDBRow {
   id: string;
   store_id: string;
   group_id: string;
   title: string;
   description: string | null;
   image_url: string | null;
-  /** pg returns NUMERIC as a string to preserve precision. */
-  price: string;
+  price: number;
   created_at: Date;
   updated_at: Date;
+  entity: "product";
 }
 
-// ---------------------------------------------------------------------------
-// Pagination — cursor based, so it ports cleanly to DynamoDB's
-// LastEvaluatedKey / ExclusiveStartKey model (no OFFSET, no total count).
-// ---------------------------------------------------------------------------
-
-/** Decoded form of the opaque cursor: identifies the last item of a page. */
 export interface ProductCursor {
   id: string;
 }
 
 export interface Page<T> {
   items: T[];
-  /** Opaque token for the next page, or null when there are no more items. */
   nextCursor: string | null;
 }
 
@@ -77,7 +81,6 @@ export interface UpdateGroupInput {
 }
 
 export interface CreateProductInput {
-  groupId: string;
   title: string;
   description?: string | null;
   image_url?: string | null;
