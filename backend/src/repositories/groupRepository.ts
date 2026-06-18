@@ -1,45 +1,73 @@
+import {
+  DeleteCommand,
+  GetCommand,
+  PutCommand,
+  QueryCommand,
+  UpdateCommand,
+} from "@aws-sdk/lib-dynamodb";
 import { dynamoDb } from "../db/client.js";
 import type { Group, CreateGroupInput, UpdateGroupInput } from "../types.js";
 import type { GroupRepository } from "./types.js";
-
-const SELECT_WITH_COUNT = `
-  SELECT g.*, COUNT(p.id)::int AS product_count
-  FROM groups g
-  LEFT JOIN products p ON p.group_id = g.id`;
+import { TABLE_NAME } from "../db/tables.js";
+import { v4 as uuuidV4 } from "uuid";
 
 async function findAllByStore(storeId: string): Promise<Group[]> {
-  const { rows } = await pool.query<Group>(
-    `${SELECT_WITH_COUNT}
-     WHERE g.store_id = $1
-     GROUP BY g.id
-     ORDER BY g.created_at DESC`,
-    [storeId]
-  );
-  return rows;
+  const queryCommand = new QueryCommand({
+    TableName: TABLE_NAME,
+    IndexName: "entity-pk-index",
+    KeyConditionExpression: "entity = :entity and PK = :pk",
+    ExpressionAttributeValues: {
+      ":entity": "group",
+      ":pk": `STORE#${storeId}`,
+    },
+  });
+
+  const { Items } = await dynamoDb.send(queryCommand);
+
+  return (Items || []) as Group[];
 }
 
 async function findById(id: string, storeId: string): Promise<Group | null> {
-  const { rows } = await pool.query<Group>(
-    `${SELECT_WITH_COUNT}
-     WHERE g.id = $1 AND g.store_id = $2
-     GROUP BY g.id`,
-    [id, storeId]
-  );
-  return rows[0] ?? null;
+  const getCommand = new GetCommand({
+    TableName: TABLE_NAME,
+    Key: {
+      PK: `STORE#${storeId}`,
+      SK: `GROUP#${id}`,
+    },
+  });
+
+  const { Item } = await dynamoDb.send(getCommand);
+
+  return Item as Group | null;
 }
 
 async function create(
   storeId: string,
   fields: CreateGroupInput
 ): Promise<Group> {
-  const { name, description } = fields;
-  const { rows } = await pool.query<Omit<Group, "product_count">>(
-    `INSERT INTO groups (store_id, name, description)
-     VALUES ($1, $2, $3)
-     RETURNING *`,
-    [storeId, name, description ?? null]
-  );
-  return { ...rows[0], product_count: 0 };
+  const id = uuuidV4();
+
+  const item: Group = {
+    PK: `STORE#${storeId}`,
+    SK: `GROUP#${id}`,
+    id,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+    description: fields.description || null,
+    entity: "group",
+    name: fields.name,
+    product_count: 0,
+    store_id: storeId,
+  };
+
+  const putCommand = new PutCommand({
+    TableName: TABLE_NAME,
+    Item: item,
+  });
+
+  await dynamoDb.send(putCommand);
+
+  return item;
 }
 
 async function update(
@@ -48,30 +76,57 @@ async function update(
   fields: UpdateGroupInput
 ): Promise<Group | null> {
   const { name, description } = fields;
-  const { rows } = await pool.query<Group>(
-    `WITH updated AS (
-       UPDATE groups
-       SET name        = COALESCE($3, name),
-           description = COALESCE($4, description),
-           updated_at  = NOW()
-       WHERE id = $1 AND store_id = $2
-       RETURNING *
-     )
-     SELECT u.*, COUNT(p.id)::int AS product_count
-     FROM updated u
-     LEFT JOIN products p ON p.group_id = u.id
-     GROUP BY u.id, u.store_id, u.name, u.description, u.created_at, u.updated_at`,
-    [id, storeId, name ?? null, description ?? null]
-  );
-  return rows[0] ?? null;
+
+  const updateExpressions = [];
+
+  if (name !== undefined) {
+    updateExpressions.push("#name = :name");
+  }
+
+  if (description !== undefined) {
+    updateExpressions.push("description = :description");
+  }
+
+  updateExpressions.push("updated_at = :updated_at");
+
+  const updateExpression = "SET " + updateExpressions.join(", ");
+
+  const updateCommand = new UpdateCommand({
+    TableName: TABLE_NAME,
+    Key: {
+      PK: `STORE#${storeId}`,
+      SK: `GROUP#${id}`,
+    },
+    UpdateExpression: updateExpression,
+    ExpressionAttributeValues: {
+      ":name": name,
+      ":description": description,
+      ":updated_at": new Date().toISOString(),
+    },
+    ExpressionAttributeNames: {
+      "#name": "name",
+    },
+    ReturnValues: "ALL_NEW",
+  });
+
+  const { Attributes } = await dynamoDb.send(updateCommand);
+
+  return Attributes as Group | null;
 }
 
 async function remove(id: string, storeId: string): Promise<boolean> {
-  const { rowCount } = await pool.query(
-    "DELETE FROM groups WHERE id = $1 AND store_id = $2",
-    [id, storeId]
-  );
-  return (rowCount ?? 0) > 0;
+  const deleteCommand = new DeleteCommand({
+    TableName: TABLE_NAME,
+    ReturnValues: "ALL_OLD",
+    Key: {
+      PK: `STORE#${storeId}`,
+      SK: `GROUP#${id}`,
+    },
+  });
+
+  const { Attributes } = await dynamoDb.send(deleteCommand);
+
+  return !!Attributes;
 }
 
 // pg adapter implementing the GroupRepository port.

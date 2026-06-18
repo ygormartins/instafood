@@ -16,8 +16,8 @@ export interface Store extends BaseDynamoDBRow {
   name: string;
   description: string | null;
   address: string | null;
-  created_at: Date;
-  updated_at: Date;
+  created_at: string;
+  updated_at: string;
   entity: "store";
 }
 
@@ -27,8 +27,8 @@ export interface Group extends BaseDynamoDBRow {
   name: string;
   description: string | null;
   product_count: number;
-  created_at: Date;
-  updated_at: Date;
+  created_at: string;
+  updated_at: string;
   entity: "group";
 }
 
@@ -40,8 +40,8 @@ export interface Product extends BaseDynamoDBRow {
   description: string | null;
   image_url: string | null;
   price: number;
-  created_at: Date;
-  updated_at: Date;
+  created_at: string;
+  updated_at: string;
   entity: "product";
 }
 
@@ -84,7 +84,7 @@ export interface CreateProductInput {
   title: string;
   description?: string | null;
   image_url?: string | null;
-  price: number | string;
+  price: number;
 }
 
 export interface UpdateProductInput {

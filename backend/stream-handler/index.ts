@@ -4,9 +4,11 @@ import type {
   DynamoDBRecord,
 } from "aws-lambda";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
-import { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
+import { DynamoDBDocumentClient, UpdateCommand } from "@aws-sdk/lib-dynamodb";
 import { unmarshall } from "@aws-sdk/util-dynamodb";
 import type { AttributeValue } from "@aws-sdk/client-dynamodb";
+import type { Product } from "../src/types.js";
+import { TABLE_NAME } from "../src/db/tables.js";
 
 const dynamoClient = new DynamoDBClient();
 const documentClient = DynamoDBDocumentClient.from(dynamoClient);
@@ -18,7 +20,30 @@ const processRecord = async (record: DynamoDBRecord): Promise<void> => {
 
   if (!dynamodb) return;
 
-  // const item: DynamoItem = unmarshall(image as Record<string, AttributeValue>);
+  if (record.eventName === "MODIFY") return;
+
+  const marshelleditem =
+    record.eventName === "INSERT" ? dynamodb.NewImage : dynamodb.OldImage;
+
+  const item = unmarshall(marshelleditem as Record<string, AttributeValue>);
+
+  if (item.entity !== "product") return;
+
+  const product = item as Product;
+
+  const updateCommand = new UpdateCommand({
+    TableName: TABLE_NAME,
+    Key: {
+      PK: `STORE#${product.store_id}`,
+      SK: `GROUP#${product.group_id}`,
+    },
+    UpdateExpression: "ADD product_count :count",
+    ExpressionAttributeValues: {
+      ":count": record.eventName === "INSERT" ? 1 : -1,
+    },
+  });
+
+  await dynamoClient.send(updateCommand);
 };
 
 export const handler: DynamoDBStreamHandler = async (
